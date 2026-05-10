@@ -1,0 +1,640 @@
+%\documentclass[landscape,a0b,final,a4resizeable]{a0poster}
+% \documentclass[landscape,a0b,final]{a0poster}
+\documentclass[landscape,a0b,final]{a0poster}
+\setlength{\paperwidth}{48in}
+\setlength{\paperheight}{36in}
+%\setlength{\textwidth}{20in}
+%\setlength{\textheight}{50in}
+
+%\setlength{\textwidth}{15in}
+%\setlength{\textheight}{20in} 
+% \documentclass[portrait,a0b,final,a4resizeable]{a0poster}
+% \documentclass[portrait,a0b,final]{a0poster}
+%%% Option "a4resizeable" makes it possible ot resize the
+% poster by the command: psresize -pa4 poster.ps poster-a4.ps
+% For final printing, please remove option "a4resizeable" !!
+
+%\usepackage{epsfig}
+\usepackage{multicol}                                           %Multiple Columns
+\usepackage[left=1cm,right=1cm,bottom=1cm,top=1cm]{geometry}	%Reset margins
+\usepackage{times,amsmath,float,color}
+\usepackage{graphicx} 
+\usepackage{hhline}
+\usepackage{natbib}
+\usepackage[T1]{fontenc}			%Need for gtamac fonts
+\usepackage{textcomp}
+\usepackage{mathpazo}			%Load palatino font & pazo math
+\usepackage{times}
+\usepackage{wrapfig}
+\bibliographystyle{/Users/hpmarshall/D_DRIVE/latex/agu} 
+%\usepackage{tabular}
+%\usepackage[large]{subfigure} 
+%\usepackage[latin1]{inputenc}
+%\usepackage[font=scriptsize,bf]{caption}
+\DeclareGraphicsRule{.tif}{png}{.png}{`convert #1 `dirname #1`/`basename #1 .tif`.png}
+
+\def\sA{{\mathcal{A}}}
+\def\sB{{\mathcal{B}}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+% Definition of some variables and colors
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% \renewcommand{\rho}{\varrho}
+% \renewcommand{\phi}{\varphi}
+\setlength{\columnsep}{3cm}                     %Set spacing between columns
+\setlength{\columnseprule}{2mm}                 %lines as column separators
+\setlength{\parindent}{0.0cm}
+
+%%%Define colours and lengths
+\definecolor{headingcol}{rgb}{1,0.7,0}		%Color of main title
+\definecolor{fillcol}{rgb}{0.9,0.9,1}	        %Fill-color of box
+\definecolor{boxcol}{rgb}{0.2,0.2,0.5}		%Edge-color of box and top banner
+\fboxsep=0.5cm					%Padding between box and text
+\fboxrule=1.5mm					%Width of box outline
+\renewcommand{\rmdefault}{ppl}			%Reset serif to Palatino
+
+% Figures within a column:
+\makeatletter
+\newenvironment{tablehere}
+{\def\@captype{table}}
+{}
+\newenvironment{figurehere}
+{\def\@captype{figure}}
+{}
+\makeatother
+
+% changing the font of the caption, to make it stick out
+%\usepackage[font=sf]{caption}
+%\setlength{\belowcaptionskip}{15pt}
+
+%%% Format title
+\makeatletter				%Needed to include code in main file
+\renewcommand\@maketitle{%
+\null					%Sets position marker
+{
+\color{headingcol}\sffamily\veryHuge	%Set title font and color (from above)
+\@title \par}%
+\vskip 0.6em%
+{
+\color{white}\sffamily\large		%Set author font and color(white)
+\lineskip .5em%
+\begin{tabular}[t]{l}%
+\@author
+\end{tabular}\par}%
+\vskip 1cm
+\par
+}
+\makeatother
+
+\newsavebox\envbox 			%Define name for boxes used
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Define "Section" environment for framed boxes
+%%% Usage: \begin{Section}{Name} blah blah blah \end{Section}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newenvironment{sectionbox}[1]		%Environment takes one argument
+%%%Opening
+{
+\par 
+\flushleft
+\colorbox{boxcol}{ 				%Draws solid color box around title
+\sffamily\Large \color{white} #1                %Typesets section name
+\hspace{0.5cm}}
+\par\nobreak 
+\nointerlineskip 				%Fits title snugly above box (no gap)
+\setlength\parskip{-1pt}			%Even snugger
+\begin{lrbox}\envbox				%Opens box environment
+\begin{minipage}{0.9\columnwidth}		%Opens minipage environment for section contents
+}
+%%%Closing
+{\par
+\end{minipage}\end{lrbox}			%Close minipage and box
+\fcolorbox{boxcol}{fillcol}{\usebox\envbox}	%Draw box with contents frame color: boxcol, fill color: fillcol
+\vspace{1cm}					%Add spacing below box
+} 
+
+%%% This will just create a section title with no box but with horizontal line
+\newenvironment{mysection}[1]		%Environment takes one argument
+%%%Opening
+{
+\vspace{\fboxsep}                                    %Create space between area above
+\par
+\colorbox{boxcol}{ 				%Draws solid color box around title
+\sffamily\Large \color{white} #1                %Typesets section name
+\hspace{0.5cm}}
+\par\nobreak 
+\nointerlineskip 				%Fits title snugly above box (no gap)
+\vspace{-\fboxsep}
+{\color{boxcol}\rule{1\linewidth}{\fboxrule}}
+\vspace{\fboxsep}                                 %Space below line and text
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%
+%%% Poster                                       %%%
+%%%%%%%%%%%%%%%%%%%%%%%
+% create a poster size that is just smaller than the
+% text width to ensure the margins
+\newenvironment{poster}{
+  \begin{center}
+    \begin{minipage}[c]{0.98\textwidth}
+    }{
+    \end{minipage} 
+  \end{center}
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% symbols for author affiliations              %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%     
+\def\thefootnote{\fnsymbol{footnote}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Add authors and affiliations                %%%
+%%%%%%%%%%%%%%%%%%%%%%%%%
+ 
+\title{Tower-based snow remote sensing for improved understanding of retrieval algorithms }
+% \vspace{0.5cm}
+\author{ \LARGE{Hans-Peter Marshall$^{1*}$, Eli Deeb$^2$, Rashmi Shaw$^3$, Hans Lievens$^{4}$, Manuela Girotto$^{5}$, Coleman Kane$^{1}$, Jaron Vandenbrouke$^4$, Jarne Van Mulders$^6$, Thomas Van Der Weide$^1$}\\ % \vspace{0.2cm}
+\textbf{1} \textit{Cryosphere Geophysics And Remote Sensing (CryoGARS) lab and Department of Geosciences, Boise State University} \\
+\textbf{2} \textit{U.S. Army Cold Regions Research and Engineering Laboratory} \\
+\textbf{3} \textit{NASA Jet Propultion Laboratory}
+\textbf{4} \textit{Department of Environment, Ghent University, Belgium}
+\textbf{5} \textit{Environmental Science and Policy Management, University of California Berkeley} \\
+\textbf{6} \textit{Department of Electrical Engineering, KU Leuven, Belgium} \\
+\textbf{*} \textit{email: hpmarshall@boisestate.edu, http://www.cryogars.com}}
+
+%, , \\
+%}}
+%\vspace{0.5cm}
+%\textbf{1} Center for Geophysical Investigations of the Shallow Subsurface, Boise State University, Boise, ID, USA}
+%\title{{\bf C31A-0600:}Inversion of FMCW radar with a priori information from SMP measurements\vspace{0.5cm}}
+%\author{\LARGE{Scott Havens\footnotemark[1], Hans-Peter Marshall\footnotemark[1], and John Bradford\footnotemark[1]}\\
+%\Large{\footnotemark[1] \hspace{3mm} Center for Geophysical Investigations of the Shallow Subsurface, Boise State University, Boise, ID, USA}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%% Begin of Document
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+\floatplacement{figure}{H} 
+
+%\hspace{-2cm}			%Align with edge of page, not margin
+\colorbox{boxcol}{		%Colored banner across top
+\begin{minipage}[c]{0.8525\textwidth}	%Minipage for title contents
+%\vspace{-3cm}			%Shift up over header image
+\maketitle
+\end{minipage}
+
+% Right logos
+\begin{minipage}[c]{0.15\textwidth}
+\begin{flushright}
+\includegraphics[height=5.5cm]{CryoGARS_logo2.png} \vspace{0.2cm} \\
+%\includegraphics[height=5.5cm]{CRRELlogo.png} \hspace{0.2cm} \\ % \includegraphics[height=5.5cm]{USFS_RMRS_logo.png} \hspace{0.2cm} \\
+%\includegraphics[height=5.5cm]{NASA.pdf} \vspace{0.6cm} \\ % \includegraphics[height=5.5cm]{GSFC_logo.jpeg} \hspace{0.2cm} 
+%\includegraphics[height=5.5cm]{OSUlogo.jpeg} \\
+\includegraphics[height=5.5cm]{BSU.png} \hspace{0.2cm} \\
+\includegraphics[height=5.5cm]{CRRELlogo.png} \hspace{0.2cm} % \includegraphics[height=5.5cm]{USFS_RMRS_logo.png} \hspace{0.2cm} \\
+\includegraphics[height=6cm]{NASA.pdf} \\
+
+\end{flushright}
+\end{minipage}
+
+}
+\vspace{1cm}
+
+\begin{poster}
+\thispagestyle{empty}
+\begin{multicols}{4}		%Use 4-column layout
+%\raggedcolumns			%Don't stretch contents vertically
+%\raggedbottom
+
+%%%%%%%%%%%%%%%%%%%%% 
+%%% Content
+%%%%%%%%%%%%%%%%%%%%% 
+  
+\begin{sectionbox}{Abstract}
+\normalsize{Microwave snow remote sensing has been challenged by a lack of the ideal frequencies, polarizations, spatial resolution, and temporal resolution, in order to test retrieval algorithms over a wide range of well-characterized snow conditions.  Large efforts using combined airborne and field campaigns, such as CLPX, CoreH2O, and SnowEx, have resulted in snapshots of snow conditions with both low and high frequency radar.  However aligning independent observations for calibration and validation, and addressing scale mismatches, can be difficult.  While time-series campaigns have been the most valuable, they are costly.  We present a time series of observations from tower platforms, combining scanning lidar, P-band signals of opportunity, radar, and standard meteorological and snowpack measurements.  These tower-based remote sensing experiments provide an opportunity to observe a large dynamic range in well-characterized conditions.}
+
+\end{sectionbox}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.8\columnwidth]{BrundageSite.jpeg}
+\caption{BSU Snow Study Plot at Brundage Ski Area}
+\label{fig:BrundageSIte} 
+\end{figure}
+
+%\begin{figure}
+%\centering
+%\includegraphics[width=0.8\columnwidth]{BrundageSiteSky.jpeg}
+%\caption{Brundage site looking towards the TLS and precip gauge, with radar sky calibration measurement in foreground.}
+%\label{fig:BrundageSiteSky} 
+%\end{figure}
+
+
+\begin{mysection}{Introduction}
+\vspace{-1cm}
+\large{
+\begin{itemize}
+\item Development of airborne and spaceborne instruments requires observations in a wide range of well characterized snow conditions    
+\item Airborne experiments are expensive, and require costly instrument integration with airborne platforms, limiting time windows for campaigns
+\item Tower-based experiments provide an efficient alternative for testing new instrument concepts
+\item While measurements are made only at one location, a full time series of observations across an entire snow season can be performed at relatively low cost.
+\item The Brundage snow research site has line power and fiber internet, facilitating testing of prototype instruments prior to optimization of power and data.
+\end{itemize}
+
+\begin{figure}
+\begin{minipage}{0.58\columnwidth}
+\includegraphics[width=1\columnwidth]{Brundage20241228_BSU_Lakeview.png}
+\caption{Example snowpit observations at site with SnowMicroPenetrometer profile.}
+\label{fig:BrundagePit} 
+\includegraphics[width=1\columnwidth]{TWTvsSWE.png}
+\caption{SWE from SNOdar + pit density compare with TWT from Ultra-wideband radar.}
+\label{fig:BrundagePit3} 
+\end{minipage}
+\hfill
+\begin{minipage}{0.38\columnwidth}
+\includegraphics[width=1\columnwidth]{Brundage20241228_pitphoto.png}
+\caption{Photo of completed snowpit, showing obeservations of density, temperature, stratigraphy, grain size/shape, and permittivity.}
+\label{fig:BrundagePit2} 
+\end{minipage}
+\end{figure}
+
+
+}
+\end{mysection}
+
+\begin{mysection}{Terrestrial Lidar Scanner (TLS)}
+\large{
+
+\begin{minipage}{1\columnwidth}
+\begin{figure}
+\centering
+\includegraphics[width=0.95\columnwidth]{TLS20251117.png}
+\caption{TLS survey in November during near snow-free conditions, where SWE scale is still visible.}
+\end{figure}
+\end{minipage}
+
+
+\begin{itemize}
+\item Repeat lidar observations can be used to track snow depth, and is the most mature snow depth remote sensing approach 
+\item We performed repeat TLS observations every 6 hours to track snow conditions at the site
+\item TLS depth maps provide an accurate approach to relating snowpit observations to snow conditions underneath sensors
+\item TLS surface maps provide important information on surface roughness, especially during spring melt and wind events
+\end{itemize}
+
+\begin{minipage}{1\columnwidth}
+\begin{figure}
+\centering
+\includegraphics[width=0.95\columnwidth]{TLSsnowdepthApril22_2026.png}
+\caption{TLS survey on April 22, 2026 showing snow depth distribution at site.  Area near ski lift that is groomed is visible on the right side, and disturbance from previous snowpit observations is visible on the left.}
+\end{figure}
+\end{minipage}
+
+\begin{minipage}{1\columnwidth}
+\begin{figure}
+\centering
+\includegraphics[width=0.95\columnwidth]{TLSsnowGround.png}
+\caption{Example scan on March 16, 2026 showing both the snow surface and the underlying ground surface.}
+\end{figure}
+\end{minipage}
+
+}
+\end{mysection}
+
+\begin{mysection}{Ultra-wideband radar for monitoring snow}
+\vspace{-1cm}
+\large{
+\begin{itemize}
+\item Currently there does not exist a commercially available radar for measuring snow that can run continuously on a tower
+\item Standard technology for measuring SWE has not changed since the 1970s
+\item Radar provides a promising approach, with non-destructive observations and the potential for additional snow information such as density and presence of melt
+\end{itemize}
+
+\begin{minipage}{1\columnwidth}
+\begin{figure}
+\centering
+\includegraphics[width=0.95\columnwidth]{SWEdar.png}
+\caption{Time series data from a 500MHz-6 GHz FMCW radar system, showing penetration during melting conditions.}
+\end{figure}
+\end{minipage}
+
+%\begin{minipage}{1\columnwidth}
+%\begin{figure}
+%\centering
+%\includegraphics[width=1\columnwidth]{WetRadar5.png}
+%\caption{FMCW radar image during melting conditions showing increase in surface reflection during daytime melting, coincident with decreased power from the snow-ground interface, but with a reflection from the ground that remains above the noise floor.  Water can be seen pooling at a layer interface towards the right side of the figure.}
+%\end{figure}
+%\end{minipage}
+
+}
+\end{mysection}
+
+\begin{mysection}{C-band Radar for Simulating Sentinel-1}
+\vspace{-1cm}
+\large{
+\begin{itemize}
+\item Sentinel-1 has been shown to detect melt and snow depth in snowpacks greater than 1 meter
+\item The physical mechanisms are still poorly understood
+\item Volume scattering is present in dry snow, and melt causes signal return only from the surface.
+\end{itemize}
+
+\begin{minipage}{1\columnwidth}
+\begin{figure}
+\centering
+\includegraphics[width=0.9\columnwidth]{CbandVV0.png}
+\caption{Broadband (5-6 GHz) backscatter at C-band at 0 degrees incidence and VV polarization}
+\end{figure}
+\end{minipage}
+
+\begin{minipage}{1\columnwidth}
+\begin{figure}
+\centering
+\includegraphics[width=0.9\columnwidth]{CbandVH40.png}
+\caption{Broadband (5-6 GHz) backscatter at C-band at 40 degrees incidence and VH polarization}
+\end{figure}
+\end{minipage}
+}
+\end{mysection}
+
+\begin{mysection}{Educational Opportunities}
+\vspace{-1cm}
+\large{
+\begin{itemize}
+\item Extensively instrumented research site, at an accessible site within a ski area provides educational opportunities
+\item Hands-on field observations can be connected directly to data from tower-based instrumentation
+\end{itemize}
+
+\begin{minipage}{1\columnwidth}
+\begin{figure}
+\centering
+\includegraphics[width=0.9\columnwidth]{Class.jpeg}
+\caption{Boise State University GEOPH 567: Snow Science Field Methods class at Brundage Site.}
+\end{figure}
+\end{minipage}
+
+}
+\end{mysection}
+
+
+%\begin{minipage}{0.5\columnwidth}
+%\begin{figure}
+%\centering
+%\includegraphics[width=1\columnwidth]{FIGURES/CNN.png}
+%\caption{\small{}}
+%\end{figure}
+%\end{minipage}
+%
+%\begin{minipage}{1\columnwidth}
+%\begin{figure}
+%\centering
+%\includegraphics[width=1\columnwidth]{FIGURES/NeuralNetPicks.png}
+%\caption{Genetic algorithm picks (white), used as training for neural network (picks shown in red).}
+%\end{figure}
+%\end{minipage}
+
+
+%
+%\begin{mysection}{Validation: Comparison to manual probe depth}
+%\vspace{-1cm}
+%\large{
+%\begin{itemize}
+%\item Comparisons made at 24 pits where radar drove same spiral coincident with manual probe measurements
+%\item Similar to previous studies \citep{McGrath:2019,Webb:2020}, manual probes are deeper, likely due to over probing
+%\item Comparison of mean depth across 24 pit sites, not used for training, shows good agreement (r=0.95, RMSE<5cm) with automatic picking
+%\end{itemize}
+%
+%\begin{minipage}{1\columnwidth}
+%\begin{figure}
+%\includegraphics[width=1\columnwidth]{FIGURES/SpiralCompare.png}
+%\caption{Example spiral around snowpit, showing location of manual depth observations and radar transects (left), and a comparison of mean manual depth observations and automatic radar results at 24 test pits.}
+%\end{figure}
+%\end{minipage}
+%
+%}
+%\end{mysection}
+%
+%\begin{mysection}{Stratigraphy Information}
+%\vspace{-1cm}
+%\large{
+%\begin{itemize}
+%\item Stratigraphy can cause challenges for active and passive microwave retrievals of snow
+%\item Random forest used to classify radar profiles into high stratigraphy and low stratigraphy regions
+%\end{itemize}
+%
+%\begin{minipage}{1\columnwidth}
+%\begin{figure}
+%\includegraphics[width=1\columnwidth]{FIGURES/Stratigraphy.png}
+%\caption{Random forest classified radar transects as either low stratigraphy (left) or high stratigraphy (right).}
+%\end{figure}
+%\end{minipage}
+%
+%}
+%\end{mysection}
+%
+
+%\begin{mysection}{Depth change and total depth, compared to in-situ observations}
+%\vspace{-1cm}
+%\large{
+%\begin{itemize}
+%\item 
+%\end{itemize}
+%
+%\begin{minipage}{1\columnwidth}
+%\begin{figure}
+%\centering
+%\includegraphics[width=1\columnwidth]{Fig8.png}
+%\caption{\small{Left: InSAR depth estimate, with in-situ depth changes shown with filled circles.  Right: LiDAR snow depth, with in-situ depths shown with filled circles.}}
+%\label{fig:InSAR_LiDAR_1km} 
+%\end{figure}
+%\end{minipage}
+%
+%}
+%\end{mysection}
+%\begin{mysection}{InSAR depth change at 1 km$^2$ scale}
+%\vspace{-1cm}
+%\large{
+%\begin{itemize}
+%\item 
+%\end{itemize}
+%
+%\begin{minipage}{1\columnwidth}
+%\begin{figure}
+%\centering
+%\includegraphics[width=1\columnwidth]{Fig9.png}
+%\caption{\small{Top left: InSAR depth change retrieval. Top right: LiDAR snow depth.  Bottom left: LiDAR depth change.  Bottom right: histogram of LiDAR-InSAR depth change.}}
+%\label{fig:InSAR_LiDAR_1km} 
+%\end{figure}
+%\end{minipage}
+
+%}
+%\end{mysection}
+
+
+%\large{
+%\begin{minipage}{0.6\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{FMCWinsitu.pdf}
+%   \caption{\small{Snowpit observations, In-situ reflectivity, FMCW profile, metal reflector exp}}
+%   \label{fig:multiGPR} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%\begin{minipage}{0.35\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{Reflectivity.png}
+%   \caption{\small{In-situ reflectivity vs. FMCW backscatter}}
+%   \label{fig:multiGPR} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%
+%\begin{minipage}{0.4\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{InSitu.png}
+%   \caption{\small{In-situ dielectric constant}}
+%   \label{fig:multiGPR} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%\begin{minipage}{0.3\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{Layers.png}
+%   \caption{\small{Arctic snow stratigraphy}}
+%   \label{fig:multiGPR} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%\begin{minipage}{0.3\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{LayerVar.png}
+%   \caption{\small{Layer variation in three parallel trenches over 50cm}}
+%   \label{fig:multiGPR} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%
+%\begin{minipage}{0.65\columnwidth}
+%\begin{itemize}
+%\item Continuous reflections caused by density changes at layer boundaries
+%\item Cause of reflections can be confirmed with metal reflection experiments
+%\item Amplitude of reflection is a function of dielectric contrast
+%\item Small scale variations in stratigraphy larger than variations in bulk properties
+%\item Average reflectivity and average radar backscatter from layer boundaries highly correlated
+%\end{itemize}
+%\end{minipage}
+%\begin{minipage}{0.3\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{MuliGPR.pdf}
+%   \caption{\small{Multi-channel radar for continuous density profiling}}
+%   \label{fig:multiGPR} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%
+%}
+%\end{mysection}
+
+%%% Conclusions %%%
+%\begin{mysection}{Conclusions}
+%\large{
+%\begin{itemize}
+%\item Variations below 500 m can be large, and high resolution observations at the km-scale are needed to understand and model snow distribution accurately
+%\item High resolution (2cm vertical, 10cm horizontal) radar measurements produce detailed view of spatial distribution of depth, density, stratigraphy and density profiles at a resolution and scale not possible with traditional techniques.  
+%\item Measurements at the km scale are quick and low cost, and bridge the gap between point observations and remote sensing and modeling pixel scales.
+%\item Amplitude of reflections from layer boundaries are highly correlated with magnitude of density change, but require averaging many observations
+%\item Multi-channel radar allows independent measurements of layer thickness and density
+%\item Combining multi-channel radar with forward modeling = accurate profiles of density, layer boundaries, liquid water content 
+%\end{itemize}
+%
+%\begin{minipage}{0.4\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{DoubleRadar.jpg}
+%   \label{fig:SMP_profile} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%\begin{minipage}{0.3\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{HPAndyRadar.jpg}
+%   \label{fig:SMP_profile} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%\begin{minipage}{0.3\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%   \includegraphics[width=1\columnwidth]{radar2.jpg}
+%   \label{fig:SMP_profile} 
+%  \end{center}
+% \end{figure}
+%\end{minipage}
+%}
+%\end{mysection}
+
+
+\begin{mysection}{Acknowledgments}
+
+\small{
+This work was funded by the NASA Terrestrial Hydrology Program, grant \#NNX17AL61G and U.S. Army CRREL, "Advancement of snow monitoring for water resources, vehicle mobility, and hazard mitigation:
+using optical, microwave, acoustic, and seismic techniques", \# W913E520C0017, and by NASA Terrestrial Hydrology Program, "Spatiotemporal Patterns in Snow Remote Sensing", \#NNX17AL61G.  The authors thank the UDOT avalanche forecasters in Little Cottonwood Canyon.
+
+%\nocite{Deeb:2011,Engen:2004,Li:2017}
+
+%\vspace{-2cm}
+\small{
+\bibliography{mypubs2,snow12}
+}
+}
+\end{mysection}
+
+
+
+\end{multicols}
+  
+%\begin{multicols}{2}
+%\begin{mysection}{Km-scale profiles}
+%\large{
+%\begin{minipage}{0.6\columnwidth}
+%\begin{figure}
+%  \begin{center}
+%\includegraphics[width=1\columnwidth]{SBB.png}
+%\caption{\small{2-10 GHz FMCW radar measurements in the high alpine, Senator Beck Basin, CO.}}
+%\label{SBB} 
+%\end{center}
+%\end{figure}
+%\end{minipage}
+%\begin{minipage}{0.3\columnwidth}
+%\begin{figure}
+%\begin{center}
+%\includegraphics[width=1\columnwidth]{SBB2.pdf}
+%\caption{\small{Map of radar profiles in Senator Beck Basin.}}
+%\label{SBTOP} 
+%\end{center}
+%\end{figure}
+%\end{minipage}
+%
+%\begin{figure}
+%\includegraphics[width=0.95\columnwidth]{LiDAR-Scale-Resolution5.pdf}
+%\caption{\small{Why high resolution matters: details at scales less than 500m are often complex, complicating ground-truth of remote sensing footprints at this scale.}}
+%\label{fig:LiDARres} 
+%\end{figure}
+%}
+%\end{mysection}
+%\end{multicols}
+\end{poster}
+
+\end{document}
+
