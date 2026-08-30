@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.6.11)  10 MAY 2026 00:31
+This is pdfTeX, Version 3.141592653-2.6-1.40.24 (TeX Live 2022) (preloaded format=pdflatex 2022.6.11)  11 MAY 2026 12:53
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -366,145 +366,150 @@ File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
 LaTeX Font Info:    Trying to load font information for T1+phv on input line 20
-6.
+7.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
 LaTeX Font Info:    Trying to load font information for OT1+ppl on input line 2
-06.
+07.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/ot1ppl.fd
 File: ot1ppl.fd 2001/06/04 font definitions for OT1/ppl.
 )
 LaTeX Font Info:    Trying to load font information for OML+zplm on input line 
-206.
+207.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/omlzplm.fd
 File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 
-206.
+207.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/omszplm.fd
 File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 
-206.
+207.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/omxzplm.fd
 File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
 )
 LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 
-206.
+207.
 
 (/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/ot1zplm.fd
 File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
 )
 LaTeX Font Info:    Font shape `T1/phv/m/it' in size <29.86> not available
-(Font)              Font shape `T1/phv/m/sl' tried instead on input line 206.
+(Font)              Font shape `T1/phv/m/sl' tried instead on input line 207.
 
-Overfull \hbox (351.35542pt too wide) in paragraph at lines 206--206
+Overfull \hbox (351.35542pt too wide) in paragraph at lines 207--207
 [][] 
  []
 
 <CryoGARS_logo2.png, id=1, 1345.27594pt x 531.48563pt>
 File: CryoGARS_logo2.png Graphic file (type png)
 <use CryoGARS_logo2.png>
-Package pdftex.def Info: CryoGARS_logo2.png  used on input line 206.
+Package pdftex.def Info: CryoGARS_logo2.png  used on input line 207.
 (pdftex.def)             Requested size: 396.09346pt x 156.49014pt.
 <BSU.png, id=3, 142.3719pt x 142.3719pt>
 File: BSU.png Graphic file (type png)
 <use BSU.png>
-Package pdftex.def Info: BSU.png  used on input line 206.
-(pdftex.def)             Requested size: 156.5031pt x 156.49014pt.
+Package pdftex.def Info: BSU.png  used on input line 207.
+(pdftex.def)             Requested size: 85.36078pt x 85.35826pt.
 <CRRELlogo.png, id=4, 155.58125pt x 131.49126pt>
 File: CRRELlogo.png Graphic file (type png)
 <use CRRELlogo.png>
-Package pdftex.def Info: CRRELlogo.png  used on input line 206.
-(pdftex.def)             Requested size: 185.16771pt x 156.49014pt.
+Package pdftex.def Info: CRRELlogo.png  used on input line 207.
+(pdftex.def)             Requested size: 101.00078pt x 85.35826pt.
 <NASA.pdf, id=5, 394.5942pt x 328.1058pt>
 File: NASA.pdf Graphic file (type pdf)
 <use NASA.pdf>
-Package pdftex.def Info: NASA.pdf  used on input line 206.
-(pdftex.def)             Requested size: 205.31659pt x 170.71652pt.
+Package pdftex.def Info: NASA.pdf  used on input line 207.
+(pdftex.def)             Requested size: 102.65227pt x 85.35826pt.
+<RMYoung.png, id=6, 367.3725pt x 434.62375pt>
+File: RMYoung.png Graphic file (type png)
+<use RMYoung.png>
+Package pdftex.def Info: RMYoung.png  used on input line 207.
+(pdftex.def)             Requested size: 72.15025pt x 85.35826pt.
 
-Overfull \hbox (55.59912pt too wide) in paragraph at lines 206--208
+Overfull \hbox (55.59912pt too wide) in paragraph at lines 207--209
 [][][][][][][]
  []
 
-<BrundageSite.jpeg, id=6, 154.176pt x 111.2958pt>
+<BrundageSite.jpeg, id=7, 154.176pt x 111.2958pt>
 File: BrundageSite.jpeg Graphic file (type jpg)
 <use BrundageSite.jpeg>
-Package pdftex.def Info: BrundageSite.jpeg  used on input line 226.
+Package pdftex.def Info: BrundageSite.jpeg  used on input line 227.
 (pdftex.def)             Requested size: 617.54715pt x 445.93777pt.
 LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 2
-43.
+44.
 (/usr/local/texlive/2022/texmf-dist/tex/latex/psnfss/ts1ppl.fd
 File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
 )
-<Brundage20241228_BSU_Lakeview.png, id=7, 1415.2875pt x 950.55125pt>
+<Brundage20241228_BSU_Lakeview.png, id=8, 1415.2875pt x 950.55125pt>
 File: Brundage20241228_BSU_Lakeview.png Graphic file (type png)
 <use Brundage20241228_BSU_Lakeview.png>
 Package pdftex.def Info: Brundage20241228_BSU_Lakeview.png  used on input line 
-252.
+253.
 (pdftex.def)             Requested size: 447.72139pt x 300.7016pt.
-<TWTvsSWE.png, id=8, 2096.83376pt x 924.45375pt>
+<TWTvsSWE.png, id=9, 2096.83376pt x 924.45375pt>
 File: TWTvsSWE.png Graphic file (type png)
 <use TWTvsSWE.png>
-Package pdftex.def Info: TWTvsSWE.png  used on input line 255.
+Package pdftex.def Info: TWTvsSWE.png  used on input line 256.
 (pdftex.def)             Requested size: 447.72139pt x 197.38539pt.
-<Brundage20241228_pitphoto.png, id=9, 3035.34pt x 4047.12pt>
+<Brundage20241228_pitphoto.png, id=10, 3035.34pt x 4047.12pt>
 File: Brundage20241228_pitphoto.png Graphic file (type png)
 <use Brundage20241228_pitphoto.png>
-Package pdftex.def Info: Brundage20241228_pitphoto.png  used on input line 261.
+Package pdftex.def Info: Brundage20241228_pitphoto.png  used on input line 262.
 
 (pdftex.def)             Requested size: 293.33754pt x 391.08807pt.
-<TLS20251117.png, id=10, 3011.25pt x 1870.99pt>
+<TLS20251117.png, id=11, 3011.25pt x 1870.99pt>
 File: TLS20251117.png Graphic file (type png)
 <use TLS20251117.png>
-Package pdftex.def Info: TLS20251117.png  used on input line 277.
+Package pdftex.def Info: TLS20251117.png  used on input line 278.
 (pdftex.def)             Requested size: 733.33209pt x 455.64159pt.
-<TLSsnowdepthApril22_2026.png, id=11, 3011.25pt x 1870.99pt>
+<TLSsnowdepthApril22_2026.png, id=12, 3011.25pt x 1870.99pt>
 File: TLSsnowdepthApril22_2026.png Graphic file (type png)
 <use TLSsnowdepthApril22_2026.png>
-Package pdftex.def Info: TLSsnowdepthApril22_2026.png  used on input line 293.
-(pdftex.def)             Requested size: 733.33209pt x 455.64159pt.
-<TLSsnowGround.png, id=12, 3011.25pt x 1870.99pt>
+Package pdftex.def Info: TLSsnowdepthApril22_2026.png  used on input line 294.
+(pdftex.def)             Requested size: 694.73318pt x 431.66046pt.
+<TLSsnowGround.png, id=13, 3011.25pt x 1870.99pt>
 File: TLSsnowGround.png Graphic file (type png)
 <use TLSsnowGround.png>
-Package pdftex.def Info: TLSsnowGround.png  used on input line 301.
-(pdftex.def)             Requested size: 733.33209pt x 455.64159pt.
+Package pdftex.def Info: TLSsnowGround.png  used on input line 302.
+(pdftex.def)             Requested size: 694.73318pt x 431.66046pt.
 
-Underfull \hbox (badness 5832) in paragraph at lines 314--315
+Underfull \hbox (badness 5832) in paragraph at lines 315--316
 []\T1/ppl/m/n/29.86 Standard tech-nol-ogy for mea-sur-ing SWE has not
  []
 
-<SWEdar.png, id=13, 1541.76pt x 619.5948pt>
+<SWEdar.png, id=14, 1439.3775pt x 836.12375pt>
 File: SWEdar.png Graphic file (type png)
 <use SWEdar.png>
-Package pdftex.def Info: SWEdar.png  used on input line 321.
-(pdftex.def)             Requested size: 733.33209pt x 294.70767pt.
-<CbandVV0.png, id=14, 963.6pt x 370.986pt>
+Package pdftex.def Info: SWEdar.png  used on input line 322.
+(pdftex.def)             Requested size: 733.33209pt x 425.99644pt.
+<CbandVV0.png, id=15, 963.6pt x 370.986pt>
 File: CbandVV0.png Graphic file (type png)
 <use CbandVV0.png>
-Package pdftex.def Info: CbandVV0.png  used on input line 349.
-(pdftex.def)             Requested size: 694.73318pt x 267.47765pt.
-<CbandVH40.png, id=15, 963.6pt x 370.38374pt>
+Package pdftex.def Info: CbandVV0.png  used on input line 350.
+(pdftex.def)             Requested size: 771.931pt x 297.20242pt.
+<CbandVH40.png, id=16, 963.6pt x 370.38374pt>
 File: CbandVH40.png Graphic file (type png)
 <use CbandVH40.png>
-Package pdftex.def Info: CbandVH40.png  used on input line 357.
-(pdftex.def)             Requested size: 694.73318pt x 267.04343pt.
+Package pdftex.def Info: CbandVH40.png  used on input line 358.
+(pdftex.def)             Requested size: 771.931pt x 296.71996pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 354--362
+Underfull \hbox (badness 10000) in paragraph at lines 355--363
 
  []
 
-<Class.jpeg, id=16, 642.4pt x 247.92625pt>
+<Class.jpeg, id=17, 642.4pt x 247.92625pt>
 File: Class.jpeg Graphic file (type jpg)
 <use Class.jpeg>
-Package pdftex.def Info: Class.jpeg  used on input line 375.
-(pdftex.def)             Requested size: 694.73318pt x 268.13087pt.
+Package pdftex.def Info: Class.jpeg  used on input line 376.
+(pdftex.def)             Requested size: 771.931pt x 297.92615pt.
 No file Marshall_et_al_WSC2026.bbl.
 [1
 
@@ -514,33 +519,30 @@ Non-PDF special ignored!
 Non-PDF special ignored!
 <special> papersize=120cm,91.51cm
 {/usr/local/texlive/2022/texmf-var/fonts/map/pdftex/updmap/pdftex.map} <./CryoG
-ARS_logo2.png> <./BSU.png> <./CRRELlogo.png> <./NASA.pdf> <./BrundageSite.jpeg>
- <./Brundage20241228_BSU_Lakeview.png> <./TWTvsSWE.png> <./Brundage20241228_pit
-photo.png> <./TLS20251117.png (PNG copy)> <./TLSsnowdepthApril22_2026.png (PNG 
-copy)> <./TLSsnowGround.png (PNG copy)> <./SWEdar.png (PNG copy)> <./CbandVV0.p
-ng> <./CbandVH40.png> <./Class.jpeg>] (./Marshall_et_al_WSC2026.aux)
-
-LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
-
- ) 
+ARS_logo2.png> <./BSU.png> <./CRRELlogo.png> <./NASA.pdf> <./RMYoung.png> <./Br
+undageSite.jpeg> <./Brundage20241228_BSU_Lakeview.png> <./TWTvsSWE.png> <./Brun
+dage20241228_pitphoto.png> <./TLS20251117.png (PNG copy)> <./TLSsnowdepthApril2
+2_2026.png (PNG copy)> <./TLSsnowGround.png (PNG copy)> <./SWEdar.png> <./Cband
+VV0.png> <./CbandVH40.png> <./Class.jpeg>] (./Marshall_et_al_WSC2026.aux) ) 
 Here is how much of TeX's memory you used:
- 4187 strings out of 478040
- 67349 string characters out of 5839121
- 399646 words of memory out of 5000000
- 22528 multiletter control sequences out of 15000+600000
+ 4194 strings out of 478040
+ 67457 string characters out of 5839121
+ 398438 words of memory out of 5000000
+ 22534 multiletter control sequences out of 15000+600000
  506975 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  55i,13n,62p,1002b,525s stack positions out of 10000i,1000n,20000p,200000b,200000s
-{/usr/local/texlive/2022/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/t
-exlive/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/te
-xlive/2022/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2
-022/texmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/2022/tex
-mf-dist/fonts/type1/urw/helvetic/uhvro8a.pfb></usr/local/texlive/2022/texmf-dis
-t/fonts/type1/urw/palatino/uplr8a.pfb>
-Output written on Marshall_et_al_WSC2026.pdf (1 page, 31983168 bytes).
+{/us
+r/local/texlive/2022/texmf-dist/fonts/enc/dvips/base/8r.enc}</usr/local/texlive
+/2022/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/
+2022/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2022/te
+xmf-dist/fonts/type1/urw/helvetic/uhvr8a.pfb></usr/local/texlive/2022/texmf-dis
+t/fonts/type1/urw/helvetic/uhvro8a.pfb></usr/local/texlive/2022/texmf-dist/font
+s/type1/urw/palatino/uplr8a.pfb>
+Output written on Marshall_et_al_WSC2026.pdf (1 page, 31931935 bytes).
 PDF statistics:
- 66 PDF objects out of 1000 (max. 8388607)
+ 69 PDF objects out of 1000 (max. 8388607)
  28 compressed objects within 1 object stream
  0 named destinations out of 1000 (max. 500000)
- 76 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 81 words of extra memory for PDF output out of 10000 (max. 10000000)
 
